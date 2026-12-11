@@ -1,0 +1,20 @@
+# Erreur 3 : image Debian complète (> 1 Go) contenant de nombreux paquets inutiles
+FROM python:3.13
+
+WORKDIR /app
+
+# Erreur 2 : installation d'outils réseau/système exploitables en cas de compromission (reverse shell, exfiltration, etc.)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    wget \
+    netcat-openbsd \
+    vim \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+# Erreur 1 : aucune directive USER -> le processus tourne en root (UID 0) dans le conteneur
+CMD ["python", "app.py"]
