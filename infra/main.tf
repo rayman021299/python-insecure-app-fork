@@ -106,6 +106,10 @@ resource "google_sql_database_instance" "app_db" {
       value = "error"
     }
     database_flags {
+      name  = "log_min_error_statement"
+      value = "error"
+    }
+    database_flags {
       name  = "log_error_verbosity"
       value = "default"
     }
