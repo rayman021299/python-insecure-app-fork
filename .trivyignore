@@ -1,0 +1,10 @@
+# .trivyignore
+# Format attendu : ID de CVE avec justification obligatoire
+# CVE-2021-33503 : ReDOS dans urllib3
+# Justification AppSec : L'URL parsing vulnérable n'est invoqué que sur des endpoints de diagnostic internes sans exposition directe à Internet (Reachability nulle).
+# Date d'expiration de l'exception : 2026-12-31
+# Revue par : Security Champion ESIEA
+CVE-2021-33503
+# CVE-2025-47273 : setuptools 70.3.0 embarqué dans l'image de base Distroless (immuable).
+# Non exploitable au runtime (PackageIndex n'est pas utilisé par FastAPI).
+CVE-2025-47273
