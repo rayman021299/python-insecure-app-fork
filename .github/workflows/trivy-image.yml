@@ -31,6 +31,7 @@ jobs:
           severity: "HIGH,CRITICAL"
           exit-code: "1"
           ignore-unfixed: true
+          trivyignores: ".trivyignore"
 
       - name: Upload Trivy Image SARIF report to GitHub Security
         uses: github/codeql-action/upload-sarif@v3
